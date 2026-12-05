@@ -1,0 +1,8 @@
+{
+  "name": "Sigilcraft",
+  "description": "Deterministic zero-knowledge cipher forge for deriving strong, reproducible passphrases and sigils entirely from your keyboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

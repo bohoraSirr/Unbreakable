@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Semantic Status Colors */
+  --color-success: #166534;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #92400E;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  /* Light Palette Tokens (from Stitch) */
+  --color-light-primary: #042466;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #233B7D;
+  --color-light-on-primary-container: #DBE1FF;
+  --color-light-secondary: #9B4500;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFDBCA;
+  --color-light-on-secondary-container: #532200;
+  --color-light-tertiary: #451F00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #653100;
+  --color-light-on-tertiary-container: #FFDCC6;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FAF8FF;
+  --color-light-on-background: #1A1B20;
+  --color-light-surface: #FAF8FF;
+  --color-light-surface-dim: #DBD9DF;
+  --color-light-surface-bright: #FAF8FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F3F9;
+  --color-light-surface-container: #EFEDF3;
+  --color-light-surface-container-high: #E9E7EE;
+  --color-light-surface-container-highest: #E3E2E8;
+  --color-light-on-surface: #1A1B20;
+  --color-light-surface-variant: #E1E1EE;
+  --color-light-on-surface-variant: #444650;
+  --color-light-outline: #72727D;
+  --color-light-outline-variant: #C5C6D2;
+  --color-light-inverse-surface: #2F3035;
+  --color-light-inverse-on-surface: #F2F0F6;
+  --color-light-inverse-primary: #B4C5FF;
+
+  /* Dark Palette Tokens (from Stitch) */
+  --color-dark-primary: #B4C5FF;
+  --color-dark-on-primary: #102B6E;
+  --color-dark-primary-container: #233B7D;
+  --color-dark-on-primary-container: #DBE1FF;
+  --color-dark-secondary: #FFB68E;
+  --color-dark-on-secondary: #532200;
+  --color-dark-secondary-container: #AB4C00;
+  --color-dark-on-secondary-container: #FFE2D5;
+  --color-dark-tertiary: #FFB784;
+  --color-dark-on-tertiary: #4F2500;
+  --color-dark-tertiary-container: #653100;
+  --color-dark-on-tertiary-container: #FFDCC6;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #121318;
+  --color-dark-on-background: #E3E2E8;
+  --color-dark-surface: #121318;
+  --color-dark-surface-dim: #121318;
+  --color-dark-surface-bright: #38393E;
+  --color-dark-surface-container-lowest: #0D0E12;
+  --color-dark-surface-container-low: #1A1B20;
+  --color-dark-surface-container: #1F1F24;
+  --color-dark-surface-container-high: #292A2E;
+  --color-dark-surface-container-highest: #343439;
+  --color-dark-on-surface: #E3E2E8;
+  --color-dark-surface-variant: #444650;
+  --color-dark-on-surface-variant: #C5C6D2;
+  --color-dark-outline: #8F909B;
+  --color-dark-outline-variant: #444650;
+  --color-dark-inverse-surface: #E3E2E8;
+  --color-dark-inverse-on-surface: #2F3035;
+  --color-dark-inverse-primary: #455B9F;
+
+  /* Fonts */
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom sleek range input for Sigil length */
+  input[type="range"].sigil-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+  }
+
+  input[type="range"].sigil-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #042466;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px #042466;
+    cursor: pointer;
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .dark input[type="range"].sigil-slider::-webkit-slider-thumb {
+    background: #B4C5FF;
+    border: 2px solid #121318;
+    box-shadow: 0 0 0 1px #B4C5FF;
+  }
+
+  input[type="range"].sigil-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+  }
+
+  input[type="range"].sigil-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #042466;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 1px #042466;
+    cursor: pointer;
+  }
+
+  .dark input[type="range"].sigil-slider::-moz-range-thumb {
+    background: #B4C5FF;
+    border: 2px solid #121318;
+    box-shadow: 0 0 0 1px #B4C5FF;
+  }
+}
